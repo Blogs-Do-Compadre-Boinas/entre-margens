@@ -70,9 +70,13 @@ const outrasLinguas = translations.filter((item) => item.data.lang !== lang);
           <ul class="mt-4 space-y-3 text-sm">
             {data.sources.map((source) => (
               <li>
-                <a class="link-underline text-ink" href={source.url} target="_blank" rel="noopener">
-                  {source.title}
-                </a>
+                {source.url ? (
+                  <a class="link-underline text-ink" href={source.url} target="_blank" rel="noopener">
+                    {source.title}
+                  </a>
+                ) : (
+                  <span class="text-ink">{source.title}</span>
+                )}
               </li>
             ))}
           </ul>

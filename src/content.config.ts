@@ -22,7 +22,7 @@ const posts = defineCollection({
       .array(
         z.object({
           title: z.string(),
-          url: z.string(),
+          url: z.string().optional().default(''),
         }),
       )
       .default([]),
